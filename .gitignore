@@ -1,0 +1,48 @@
+# Compilación y publicación de .NET
+**/bin/
+**/obj/
+artifacts/
+**/publish/
+
+# Estado local de Visual Studio y Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Resultados de pruebas y cobertura
+**/TestResults/
+**/coverage/
+**/coverage.*
+*.coverage
+*.coveragexml
+
+# Archivos temporales y registros
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Variables de entorno locales; conservar las plantillas sin secretos
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Configuración privada y credenciales de publicación
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+*.pubxml
+*.publishsettings
+*.pfx
+*.p12
+
+# Metadatos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
