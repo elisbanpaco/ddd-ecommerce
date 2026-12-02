@@ -2,7 +2,7 @@
 
 Base de una API de comercio electrónico en C# con ASP.NET Core y .NET 8. El repositorio está en su etapa inicial: contiene la plantilla de Web API con controladores, un endpoint de ejemplo y documentación OpenAPI con Swagger.
 
-El nombre expresa la orientación hacia Domain-Driven Design (DDD). Los modelos de negocio, contextos delimitados y capas de dominio, aplicación e infraestructura todavía no están implementados.
+El nombre expresa la orientación hacia Domain-Driven Design (DDD). La solución incluye las bibliotecas de dominio, aplicación e infraestructura. El dominio contiene los modelos iniciales de producto, usuario, pedido y pago; las capas de aplicación e infraestructura todavía son esqueletos sin implementación y no están conectadas a la API.
 
 ## Requisitos
 
@@ -20,7 +20,7 @@ Desde la raíz del repositorio:
 dotnet restore ddd-ecommerce.sln
 dotnet build ddd-ecommerce.sln --no-restore
 dotnet dev-certs https --trust
-dotnet run --project ddd-ecommerce/ddd-ecommerce.csproj --launch-profile https
+dotnet run --project ddd-ecommerce/ECommerce.Api.csproj --launch-profile https
 ```
 
 El paso de certificados se realiza una vez por entorno local. El perfil `https` configura el entorno `Development` y expone la API en `https://localhost:7286` y `http://localhost:5143`.
@@ -60,8 +60,11 @@ El archivo `ddd-ecommerce/ddd-ecommerce.http` incluye una petición HTTP para cl
 │   ├── WeatherForecast.cs            # Modelo de ejemplo
 │   ├── appsettings.json              # Configuración compartida
 │   ├── appsettings.Development.json  # Configuración de desarrollo
-│   ├── ddd-ecommerce.csproj          # Framework y dependencias
+│   ├── ECommerce.Api.csproj          # Framework y dependencias
 │   └── ddd-ecommerce.http            # Petición de ejemplo
+├── ECommerce.Domain/                # Modelos iniciales de negocio
+├── ECommerce.Application/           # Biblioteca base de aplicación
+├── ECommerce.Infrastructure/        # Biblioteca base de infraestructura
 ├── .gitignore
 └── README.md
 ```
