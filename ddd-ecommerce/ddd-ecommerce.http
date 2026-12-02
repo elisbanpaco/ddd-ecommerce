@@ -1,0 +1,6 @@
+@ddd_ecommerce_HostAddress = http://localhost:5143
+
+GET {{ddd_ecommerce_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
