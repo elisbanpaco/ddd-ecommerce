@@ -93,5 +93,18 @@ namespace ECommerce.Domain
             UpdateAt= DateTime.UtcNow;
         }
 
+        public void ActualizarProducto (string? nombre, decimal? precio, string? descripcion)
+        {
+            if (nombre is not null)
+            {
+                NombreProducto = nombre;
+            }
+            if (precio is not null)
+            {
+                CambiarPrecio(precio.Value);
+            }
+
+        }
+
     }
 }
