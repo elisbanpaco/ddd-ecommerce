@@ -13,14 +13,11 @@ namespace ECommerce.Application.Services
             _pagoRepository = pagoRepository;
         }
 
-        public async Task<PagoDto> CrearAsync(CreatePagoDto dto)
+        public async Task CrearPagoAsync(CreatePagoDto dto)
         {
-            var pago = new Pago(dto.Tipo, dto.Monto);
+                var pago = new Pago(dto.Tipo, dto.Monto);
+                await _pagoRepository.AddAsync(pago);
 
-            await _pagoRepository.AddAsync(pago);
-
-            return new PagoDto(pago.IdPago, pago.Tipo, pago.Monto, pago.CreateAt);
         }
-
     }
 }
